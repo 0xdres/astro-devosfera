@@ -242,28 +242,37 @@ const showGrain = SITE.backdropEffects.grain;
     <!-- Minimal inline script to prevent FOUC - sets theme immediately -->
     <script is:inline>
       (function () {
-        const initialColorScheme = ""; // "light" | "dark"
-        const currentTheme = localStorage.getItem("theme");
+        const normalizePref = val =>
+          val === "light" || val === "dark" || val === "system"
+            ? val
+            : "system";
+        const resolvePref = pref =>
+          pref === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : pref;
 
-        function getPreferTheme() {
-          if (currentTheme) return currentTheme;
-          if (initialColorScheme) return initialColorScheme;
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        }
-
-        const themeValue = getPreferTheme();
+        const preference = normalizePref(localStorage.getItem("theme"));
+        const themeValue = resolvePref(preference);
 
         // Set theme immediately to prevent flash
+        document.firstElementChild?.setAttribute(
+          "data-theme-preference",
+          preference
+        );
         document.firstElementChild?.setAttribute("data-theme", themeValue);
 
         // Export minimal API for external script
         window.theme = {
+          preference: preference,
           themeValue: themeValue,
+          getPreference: () => window.theme.preference,
           getTheme: () => window.theme.themeValue,
           setTheme: val => {
-            window.theme.themeValue = val;
+            const nextPref = normalizePref(val);
+            window.theme.preference = nextPref;
+            window.theme.themeValue = resolvePref(nextPref);
           },
         };
       })();

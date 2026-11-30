@@ -397,35 +397,52 @@
   user-select: none;
 }
 
-/* Theme pill toggle */
-.theme-toggle-pill {
+/* Segmented 3-way theme selector (System / Light / Dark) */
+.theme-segmented {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  gap: 2px;
+  padding: 2px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
-  background: color-mix(in srgb, var(--muted) 50%, transparent);
-  color: var(--foreground);
+  border: 1px solid color-mix(in srgb, var(--border) 35%, transparent);
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.theme-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, var(--foreground) 60%, transparent);
   cursor: pointer;
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-  gap: 0.3rem;
+    color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.theme-toggle-pill:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+.theme-seg-btn:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.theme-seg-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.theme-seg-btn.active,
+html[data-theme-preference="system"] [data-theme-option="system"],
+html[data-theme-preference="light"] [data-theme-option="light"],
+html[data-theme-preference="dark"] [data-theme-option="dark"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
-}
-
-.theme-pill-option {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 /* Sound FX pill toggle */

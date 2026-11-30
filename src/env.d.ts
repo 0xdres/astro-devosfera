@@ -1,9 +1,12 @@
 interface Window {
   theme?: {
-    themeValue: string;
+    preference: "system" | "light" | "dark";
+    themeValue: "light" | "dark";
     setPreference: () => void;
     reflectPreference: () => void;
-    getTheme: () => string;
-    setTheme: (val: string) => void;
+    getPreference: () => "system" | "light" | "dark";
+    getTheme: () => "light" | "dark";
+    setTheme: (val: "system" | "light" | "dark") => void;
+    cycleTheme?: () => "system" | "light" | "dark";
   };
 }

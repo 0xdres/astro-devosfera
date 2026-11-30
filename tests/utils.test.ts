@@ -7,6 +7,11 @@ import postFilter from "@/utils/postFilter";
 import { getReadingTime } from "@/utils/readingTime";
 import type { ContentEntry } from "@/utils/contentEntry";
 import { slugifyAll, slugifyStr } from "@/utils/slugify";
+import {
+  getNextThemePreference,
+  normalizeThemePreference,
+  resolveTheme,
+} from "@/utils/theme";
 
 test("slugifyStr normalizes diacritics, versions, punctuation, and unicode", () => {
   assert.equal(slugifyStr("E2E Testing"), "e2e-testing");
@@ -81,4 +86,21 @@ test("postFilter hides drafts and scheduled future posts", () => {
   assert.equal(postFilter(entry({ draft: true })), false);
   assert.equal(postFilter(entry({ pubDatetime: new Date(Date.now() + 86_400_000) })), false);
   assert.equal(postFilter(entry({ pubDatetime: new Date(Date.now() - 86_400_000) })), true);
+});
+
+test("theme helpers normalize, resolve system default, and cycle preferences", () => {
+  assert.equal(normalizeThemePreference(undefined), "system");
+  assert.equal(normalizeThemePreference("invalid"), "system");
+  assert.equal(normalizeThemePreference("system"), "system");
+  assert.equal(normalizeThemePreference("light"), "light");
+  assert.equal(normalizeThemePreference("dark"), "dark");
+
+  assert.equal(resolveTheme("system", true), "dark");
+  assert.equal(resolveTheme("system", false), "light");
+  assert.equal(resolveTheme("light", true), "light");
+  assert.equal(resolveTheme("dark", false), "dark");
+
+  assert.equal(getNextThemePreference("system"), "light");
+  assert.equal(getNextThemePreference("light"), "dark");
+  assert.equal(getNextThemePreference("dark"), "system");
 });
