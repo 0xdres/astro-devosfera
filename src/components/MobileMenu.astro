@@ -301,21 +301,21 @@ const isActive = (path: string) => checkRouteActive(currentPath, path);
     inset: 0;
     z-index: -1;
     background: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
     opacity: 0;
     pointer-events: none;
     transition:
       background-color 0.4s ease,
       opacity 0.4s ease,
-      backdrop-filter 0.4s ease,
-      -webkit-backdrop-filter 0.4s ease;
+      -webkit-backdrop-filter 0.4s ease,
+      backdrop-filter 0.4s ease;
   }
 
   .mobile-menu.is-open .mobile-menu-backdrop {
     background: rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     opacity: 1;
     pointer-events: auto;
   }
@@ -334,8 +334,8 @@ const isActive = (path: string) => checkRouteActive(currentPath, path);
   }
 
   .mobile-menu.is-open .mobile-menu-panel {
-    backdrop-filter: blur(24px) saturate(200%);
     -webkit-backdrop-filter: blur(24px) saturate(200%);
+    backdrop-filter: blur(24px) saturate(200%);
     opacity: 1;
     transform: translateY(0) scale(1);
     visibility: visible;

@@ -14,8 +14,8 @@
 }
 
 .header-scrolled .header-scrolled-filter {
-  backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
 }
 
 .nav-intro-audio-compact {
@@ -291,8 +291,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   z-index: -1;
   pointer-events: none;
 }
